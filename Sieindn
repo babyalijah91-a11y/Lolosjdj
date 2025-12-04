@@ -1,0 +1,24 @@
+local RunService = game:GetService("RunService")
+local player = game.Players.LocalPlayer
+
+-- Clean old gui if exists
+if game.CoreGui:FindFirstChild("PosGUI") then
+    game.CoreGui.PosGUI:Destroy()
+end
+
+local s = Instance.new("ScreenGui", game.CoreGui)
+s.Name = "PosGUI"
+
+local label = Instance.new("TextLabel", s)
+label.Size = UDim2.new(0, 300, 0, 40)
+label.Position = UDim2.new(0, 10, 0, 10)
+label.BackgroundTransparency = 0.3
+label.TextScaled = true
+label.TextColor3 = Color3.new(1,1,1)
+
+RunService.RenderStepped:Connect(function()
+    if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        local pos = player.Character.HumanoidRootPart.Position
+        label.Text = "Position:  "..math.floor(pos.X).."  "..math.floor(pos.Y).."  "..math.floor(pos.Z)
+    end
+end)
